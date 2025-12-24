@@ -1,0 +1,84 @@
+index.html <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👀</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: black;
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Impact, Arial Black, sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 12vw;
+    animation: pulse 1s infinite alternate;
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="nome">Caiu no link 😈</h1>
+
+<audio id="audio" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Texto pelo link
+  const params = new URLSearchParams(window.location.search);
+  const nome = params.get("n");
+  if (nome) {
+    document.getElementById("nome").innerText = nome;
+  }
+
+  const audio = document.getElementById("audio");
+  audio.volume = 1.0;
+
+  // Tenta tocar automaticamente
+  function playAudio() {
+    audio.play().catch(() => {});
+  }
+
+  playAudio();
+
+  // Força tocar quando o usuário toca na tela
+  document.body.addEventListener("click", () => {
+    playAudio();
+
+    // Tela cheia
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  });
+</script>
+
+</body>
+</html>
